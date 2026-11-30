@@ -24,10 +24,12 @@ jobs:
         run: cargo build --release
 
       - name: Upload Compiled Studio
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: omniphony-studio-cjk
+          if-no-files-found: error
           path: |
-            omniphony-studio-egui/target/release/omniphony-studio.exe
-            omniphony-studio-egui/target/release/omniphony-studio
-          if-no-files-found: ignore
+            omniphony-studio-egui/target/release/*.exe
+            omniphony-studio-egui/target/release/omniphony-studio*
+            !omniphony-studio-egui/target/release/*.d
+            !omniphony-studio-egui/target/release/*.pdb
