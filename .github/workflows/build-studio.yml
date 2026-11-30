@@ -1,0 +1,33 @@
+name: Build Omniphony Studio CJK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      # 编译 Linux 版时取消下方注释：
+      # - name: Install Linux dependencies
+      #   if: runner.os == 'Linux'
+      #   run: sudo apt-get update && sudo apt-get install -y libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libssl-dev libgtk-3-dev
+
+      - name: Build Studio Release
+        working-directory: omniphony-studio-egui
+        run: cargo build --release
+
+      - name: Upload Compiled Studio
+        uses: actions/upload-artifact@v4
+        with:
+          name: omniphony-studio-cjk
+          path: |
+            omniphony-studio-egui/target/release/omniphony-studio.exe
+            omniphony-studio-egui/target/release/omniphony-studio
+          if-no-files-found: ignore
