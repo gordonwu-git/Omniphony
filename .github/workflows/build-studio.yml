@@ -14,12 +14,12 @@ jobs:
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
 
-      # 编译 Linux 版时取消下方注释：
-      # - name: Install Linux dependencies
-      #   if: runner.os == 'Linux'
-      #   run: sudo apt-get update && sudo apt-get install -y libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libssl-dev libgtk-3-dev
+      - name: Build Engine (orender)
+        working-directory: orender
+        run: cargo build --release
 
-      - name: Build All (Engine + Studio)
+      - name: Build Studio Release
+        working-directory: omniphony-studio-egui
         run: cargo build --release
 
       - name: Upload Compiled Suite
@@ -28,8 +28,8 @@ jobs:
           name: omniphony-suite-cjk
           if-no-files-found: error
           path: |
-            target/release/*.exe
-            target/release/*.dll
-            !target/release/*.d
-            !target/release/*.pdb
-
+            orender/target/release/*.exe
+            orender/target/release/*.dll
+            omniphony-studio-egui/target/release/*.exe
+            !**/target/release/*.d
+            !**/target/release/*.pdb
